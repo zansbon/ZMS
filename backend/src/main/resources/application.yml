@@ -1,0 +1,56 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /
+  encoding:
+    charset: UTF-8
+    enabled: true
+    force: true
+
+spring:
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 50MB
+  datasource:
+    url: jdbc:h2:file:./data/testdb;MODE=MySQL;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  sql:
+    init:
+      mode: never
+      schema-locations: classpath:schema.sql
+
+logging:
+  level:
+    root: info
+    com.example: info
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.example.projectmanagement.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+swagger:
+  enabled: true
+
+security:
+  jwt:
+    secret: your-secret-key
+    expiration: 86400000

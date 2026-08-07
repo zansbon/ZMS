@@ -1,0 +1,38 @@
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="header-title">保修服务</view>
+    <view class="header-subtitle">扫码或输入串号，快速查询与提交保修</view>
+  </view>
+
+  <!-- 扫码区域 -->
+  <view class="card">
+    <view class="card-title">扫码查询</view>
+    <view class="scan-btn" bindtap="handleScan">
+      <view class="scan-icon">&#x1F4F1;</view>
+      <view class="scan-text">点击扫码获取串号</view>
+    </view>
+  </view>
+
+  <!-- 手动输入区域 -->
+  <view class="card">
+    <view class="card-title">手动输入串号</view>
+    <view class="input-group">
+      <input
+        class="serial-input"
+        type="text"
+        placeholder="请输入设备串号"
+        value="{{serialNo}}"
+        bindinput="onSerialNoInput"
+        confirm-type="search"
+        bindconfirm="handleQuery"
+      />
+      <view class="btn btn-primary btn-query" bindtap="handleQuery">查询</view>
+    </view>
+  </view>
+
+  <!-- 提交保修入口 -->
+  <view class="card">
+    <view class="btn btn-primary btn-block" bindtap="handleGoSubmit">提交保修</view>
+  </view>
+</view>

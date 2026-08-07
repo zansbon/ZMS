@@ -1,0 +1,86 @@
+<view class="container">
+  <!-- 串号显示 -->
+  <view class="serial-header">
+    <text class="serial-label">查询串号：</text>
+    <text class="serial-value">{{serialNo}}</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading-text">查询中...</view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{!loading && list.length === 0}}">
+    <view class="empty-text">暂无保修记录</view>
+  </view>
+
+  <!-- 保修记录列表 -->
+  <view class="card-list" wx:if="{{!loading && list.length > 0}}">
+    <view
+      class="warranty-card {{expandedIndex === index ? 'expanded' : ''}}"
+      wx:for="{{list}}"
+      wx:key="index"
+      bindtap="toggleCard"
+      data-index="{{index}}"
+    >
+      <!-- 卡片头部（始终显示） -->
+      <view class="card-header">
+        <view class="card-header-top">
+          <text class="card-serial">串号：{{item.serialNo}}</text>
+          <view class="status-tag status-{{item.status === '待派单' ? 'pending' : item.status === '处理中' ? 'processing' : item.status === '已返回' ? 'returned' : item.status === '已关闭' ? 'closed' : 'default'}}">{{item.status}}</view>
+        </view>
+        <view class="card-info">
+          <view class="info-row">
+            <text class="info-label">客户：</text>
+            <text class="info-value">{{item.customerName}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">故障：</text>
+            <text class="info-value">{{item.faultDescShort}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">时间：</text>
+            <text class="info-value info-time">{{item.createTime}}</text>
+          </view>
+        </view>
+        <view class="expand-hint">
+          <text>{{expandedIndex === index ? '收起' : '点击查看详情'}}</text>
+        </view>
+      </view>
+
+      <!-- 展开详情 -->
+      <view class="card-detail" wx:if="{{expandedIndex === index}}">
+        <view class="detail-line"></view>
+        <view class="detail-item">
+          <text class="detail-label">串号</text>
+          <text class="detail-value">{{item.serialNo}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">客户名称</text>
+          <text class="detail-value">{{item.customerName}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">联系电话</text>
+          <text class="detail-value">{{item.phone}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">地址</text>
+          <text class="detail-value">{{item.address}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">故障描述</text>
+          <text class="detail-value">{{item.faultDesc}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">当前状态</text>
+          <text class="detail-value">{{item.status}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">提交时间</text>
+          <text class="detail-value">{{item.createTime}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

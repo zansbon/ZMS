@@ -1,0 +1,27 @@
+package com.example.projectmanagement.entity;
+
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@TableName("catalog_item")
+public class CatalogItem {
+    @TableId(type = IdType.AUTO)
+    private Long id;
+    private String catalogType;
+    private String title;
+    private String content;
+    private Integer sortOrder;
+    private Long userId;
+    private String userName;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime createTime;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime updateTime;
+    private Integer deleted;
+}

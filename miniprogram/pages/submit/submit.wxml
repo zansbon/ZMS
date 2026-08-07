@@ -1,0 +1,74 @@
+<view class="container">
+  <view class="card">
+    <view class="form-title">提交保修</view>
+
+    <view class="form-item">
+      <view class="form-label">串号</view>
+      <input
+        class="form-input"
+        type="text"
+        placeholder="请输入设备串号"
+        value="{{serialNo}}"
+        data-field="serialNo"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label required">客户名称</view>
+      <input
+        class="form-input"
+        type="text"
+        placeholder="请输入客户名称"
+        value="{{customerName}}"
+        data-field="customerName"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label required">联系电话</view>
+      <input
+        class="form-input"
+        type="number"
+        placeholder="请输入联系电话"
+        value="{{phone}}"
+        data-field="phone"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label required">地址</view>
+      <input
+        class="form-input"
+        type="text"
+        placeholder="请输入详细地址"
+        value="{{address}}"
+        data-field="address"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label required">故障描述</view>
+      <textarea
+        class="form-textarea"
+        placeholder="请描述故障情况"
+        maxlength="500"
+        value="{{faultDesc}}"
+        data-field="faultDesc"
+        bindinput="onInput"
+        auto-height
+      />
+      <view class="char-count">{{faultDesc.length}}/500</view>
+    </view>
+
+    <view
+      class="btn btn-primary btn-block btn-submit {{submitting ? 'disabled' : ''}}"
+      bindtap="handleSubmit"
+    >
+      {{submitting ? '提交中...' : '提交保修'}}
+    </view>
+  </view>
+</view>

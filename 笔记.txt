@@ -1,0 +1,25 @@
+cd D:\project\backend
+set JAVA_HOME=C:\Program Files\Java\jdk-17
+D:\project\apache-maven-3.8.8\bin\mvn.cmd clean install -DskipTests
+
+
+D:\project\apache-maven-3.8.8\bin\mvn.cmd spring-boot:run
+
+cd D:\project\backend
+set JAVA_HOME=C:\Program Files\Java\jdk-17
+D:\project\apache-maven-3.8.8\bin\mvn.cmd clean package -DskipTests
+
+
+步骤2：重新打包并启动后端
+cd D:\project\backend
+D:\project\apache-maven-3.8.8\bin\mvn.cmd clean package -DskipTests     /
+
+mvn clean package -DskipTests
+java -jar target/app.jar
+
+
+
+步骤3：启动前端（另一个CMD窗口）
+cd D:\project\frontend
+npm run build
+npm run dev

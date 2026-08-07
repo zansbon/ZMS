@@ -1,0 +1,102 @@
+.header {
+  text-align: center;
+  padding: 40rpx 0 50rpx;
+}
+
+.header-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #1890ff;
+  margin-bottom: 16rpx;
+}
+
+.header-subtitle {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 36rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 24rpx;
+}
+
+.scan-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx dashed #1890ff;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  background: #f0f7ff;
+}
+
+.scan-icon {
+  font-size: 48rpx;
+  margin-right: 16rpx;
+}
+
+.scan-text {
+  font-size: 30rpx;
+  color: #1890ff;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.serial-input {
+  flex: 1;
+  height: 80rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  background: #fafafa;
+}
+
+.serial-input:focus {
+  border-color: #1890ff;
+  background: #fff;
+}
+
+.btn {
+  font-size: 28rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary {
+  background: #1890ff;
+  color: #fff;
+}
+
+.btn-primary:active {
+  background: #096dd9;
+}
+
+.btn-query {
+  padding: 0 36rpx;
+  height: 80rpx;
+  white-space: nowrap;
+}
+
+.btn-block {
+  width: 100%;
+  height: 88rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+}
